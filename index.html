@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDrive Uganda | Quality Used Cars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #e94560;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #c62a47;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e94560;
+        }
+
+        .btn-outline:hover {
+            background: #e94560;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 30px;
+            margin-top: -40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-form select, .search-form input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 50px 0 30px;
+            color: #1a1a2e;
+        }
+
+        .section-title span {
+            color: #e94560;
+        }
+
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .car-price {
+            color: #e94560;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .car-details {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .car-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-small {
+            display: inline-block;
+            background: #1a1a2e;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-small:hover {
+            background: #e94560;
+        }
+
+        /* Featured Badge */
+        .featured-badge {
+            position: absolute;
+            background: #e94560;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 10px;
+        }
+
+        /* Why Choose Us */
+        .features {
+            background: #1a1a2e;
+            color: white;
+            padding: 60px 0;
+            margin: 50px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+        }
+
+        .contact-info {
+            background: #1a1a2e;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            color: #888;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <h1>AutoDrive Uganda</h1>
+            <p>Your Trusted Car Dealer</p>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#cars">Cars</a>
+            <a href="#features">Why Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Find Your Perfect Ride</h1>
+        <p>Quality used cars at affordable prices in Uganda</p>
+        <a href="#cars" class="btn">Browse Cars →</a>
+    </div>
+</section>
+
+<!-- Search Section -->
+<div class="container">
+    <div class="search-section">
+        <form class="search-form">
+            <select>
+                <option>All Makes</option>
+                <option>Toyota</option>
+                <option>Honda</option>
+                <option>Subaru</option>
+                <option>Nissan</option>
+                <option>Mitsubishi</option>
+            </select>
+            <select>
+                <option>All Price Ranges</option>
+                <option>Under 10M UGX</option>
+                <option>10M - 20M UGX</option>
+                <option>20M - 40M UGX</option>
+                <option>40M+ UGX</option>
+            </select>
+            <input type="text" placeholder="Search by model...">
+            <button type="submit" class="btn">Search</button>
+        </form>
+    </div>
+</div>
+
+<!-- Cars Section -->
+<div class="container" id="cars">
+    <h2 class="section-title">Our <span>Featured Cars</span></h2>
+    <div class="car-grid">
+        
+        <!-- Car 1 -->
+        <div class="car-card">
+            <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400');"></div>
+            <div class="car-info">
+                <div class="car-name">Toyota Rav4</div>
+                <div class="car-price">UGX 38,500,000</div>
+                <div class="car-details">
+                    <span>📅 2019</span>
+                    <span>⚡ 2.5L</span>
+                    <span>⛽ Petrol</span>
+                </div>
+                <div class="car-details">
+                    <span>🪑 5 Seats</span>
+                    <span>🔧 Automatic</span>
+                </div>
+                <a href="#" class="btn-small">Inquire Now</a>
+            </div>
+        </div>
+
+        <!-- Car 2 -->
+        <div class="car-card">
+            <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400');"></div>
+            <div class="car-info">
+                <div class="car-name">Honda CR-V</div>
+                <div class="car-price">UGX 35,000,000</div>
+                <div class="car-details">
+                    <span>📅 2018</span>
+                    <span>⚡ 2.0L</span>
+                    <span>⛽ Petrol</span>
+                </div>
+                <div class="car-details">
+                    <span>🪑 5 Seats</span>
+                    <span>🔧 CVT</span>
+                </div>
+                <a href="#" class="btn-small">Inquire Now</a>
+            </div>
+        </div>
+
+        <!-- Car 3 -->
+        <div class="car-card">
+            <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400');"></div>
+            <div class="car-info">
+                <div class="car-name">Subaru Forester</div>
+                <div class="car-price">UGX 42,000,000</div>
+                <div class="car-details">
+                    <span>📅 2020</span>
+                    <span>⚡ 2.0L</span>
+                    <span>⛽ Petrol</span>
+                </div>
+                <div class="car-details">
+                    <span>🪑 5 Seats</span>
+                    <span>🔧 AWD</span>
+                </div>
+                <a href="#" class="btn-small">Inquire Now</a>
+            </div>
+        </div>
+
+        <!-- Car 4 -->
+        <div class="car-card">
+            <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1568605117036-5fe5e7fa0ac7?w=400');"></div>
+            <div class="car-info">
+                <div class="car-name">Toyota Hilux</div>
+                <div class="car-price">UGX 55,000,000</div>
+                <div class="car-details">
+                    <span>📅 2021</span>
+                    <span>⚡ 2.8L</span>
+                    <span>⛽ Diesel</span>
+                </div>
+                <div class="car-details">
+                    <span>🪑 5 Seats</span>
+                    <span>🔧 Manual</span>
+                </div>
+                <a href="#" class="btn-small">Inquire Now</a>
+            </div>
+        </div>
+
+        <!-- Car 5 -->
+        <div class="car-card">
+            <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=400');"></div>
+            <div class="car-info">
+                <div class="car-name">Nissan X-Trail</div>
+                <div class="car-price">UGX 32,000,000</div>
+                <div class="car-details">
+                    <span>📅 2017</span>
+                    <span>⚡ 2.0L</span>
+                    <span>⛽ Petrol</span>
+                </div>
+                <div class="car-details">
+                    <span>🪑 7 Seats</span>
+                    <span>🔧 Automatic</span>
+                </div>
+                <a href="#" class="btn-small">Inquire Now</a>
+            </div>
+        </div>
+
+        <!-- Car 6 -->
+        <div class="car-card">
+            <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=400');"></div>
+            <div class="car-info">
+                <div class="car-name">Mitsubishi Pajero</div>
+                <div class="car-price">UGX 65,000,000</div>
+                <div class="car-details">
+                    <span>📅 2019</span>
+                    <span>⚡ 3.2L</span>
+                    <span>⛽ Diesel</span>
+                </div>
+                <div class="car-details">
+                    <span>🪑 7 Seats</span>
+                    <span>🔧 Automatic</span>
+                </div>
+                <a href="#" class="btn-small">Inquire Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Us -->
+<div class="features" id="features">
+    <div class="container">
+        <h2 class="section-title" style="color: white;">Why <span>Choose Us</span></h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <h3>Quality Assured</h3>
+                <p>All cars inspected by professional mechanics</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Competitive prices with no hidden fees</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📄</div>
+                <h3>Clear Paperwork</h3>
+                <p>All documents verified and legitimate</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Free delivery within Kampala</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Section -->
+<div class="container" id="contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <div class="contact-grid">
+        <div class="contact-form">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <input type="tel" placeholder="Phone Number">
+            <input type="text" placeholder="Car Interested In (Optional)">
+            <textarea placeholder="Your Message"></textarea>
+            <button class="btn">Send Message</button>
+        </div>
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+            <p>📍 Showroom: Kireka, Kampala, Uganda</p>
+            <p>📞 Phone: +256 788 588 152</p>
+            <p>📧 Email: sales@autodrive.ug</p>
+            <p>⏰ Mon - Sat: 9:00 AM - 6:00 PM</p>
+            <p>⏰ Sunday: By Appointment</p>
+            <hr style="margin: 20px 0; border-color: #333;">
+            <p><strong>Follow Us:</strong> Facebook | Instagram | Twitter</p>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 AutoDrive Uganda. All rights reserved.</p>
+        <p>Quality used cars | Best prices in Uganda</p>
+    </div>
+</footer>
+
+</body>
+</html>
